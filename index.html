@@ -6,7 +6,7 @@
   <title>Layanan Administrasi Kependudukan — Kecamatan Sumedang Utara</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased">
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
 
   <!-- HEADER & 3 LOGO UTAMA (TERMAJU, UNSAP, FISIP) -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
@@ -37,23 +37,24 @@
           Kecamatan Sumedang Utara • Kab. Sumedang
         </p>
         <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">
-          Informasi Prosedur &amp; Persyaratan Layanan Kependudukan
+          Layanan Kartu Keluarga (KK) &amp; KTP-Elektronik
         </h1>
       </div>
 
       <nav class="flex items-center gap-2">
-        <a
-          href="#layanan"
-          class="text-xs sm:text-sm font-semibold bg-emerald-700 hover:bg-emerald-800 text-white px-3.5 py-2 rounded-lg transition"
+        <button
+          type="button"
+          onclick="tampilkanMenu()"
+          class="text-xs sm:text-sm font-semibold bg-emerald-700 hover:bg-emerald-800 text-white px-3.5 py-2 rounded-lg transition cursor-pointer"
         >
-          Lihat Prosedur
-        </a>
+          Menu Layanan
+        </button>
       </nav>
     </div>
   </header>
 
-  <!-- HERO / PROFIL LAYANAN + LOGO KE-4 (LOGO PROGRAM / KAMPANYE) -->
-  <section class="max-w-6xl mx-auto px-4 pt-6 pb-4">
+  <!-- HERO / PROFIL LAYANAN + LOGO KE-4 -->
+  <section class="max-w-6xl w-full mx-auto px-4 pt-6 pb-4">
     <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center gap-5 shadow-sm">
       <img
         src="assets/logos/logo-kampanye.png"
@@ -66,12 +67,10 @@
           Standar Pelayanan Tahun 2026 (SK Camat No. 8 Tahun 2026)
         </span>
         <h2 class="text-xl sm:text-2xl font-bold text-slate-900">
-          Panduan Digital KK, KTP-el &amp; Administrasi Kependudukan
+          Panduan &amp; Pengisian Persyaratan KK serta KTP-el
         </h2>
         <p class="text-sm text-slate-600 leading-relaxed">
-          Portal informasi resmi persyaratan, alur pelayanan, waktu penyelesaian, dan jam buka di Kantor Kecamatan Sumedang Utara
-          (Jl. Pendopo Tegal Kalong No. 1, Talun, Kec. Sumedang Utara, Sumedang 45621). Seluruh layanan administrasi kependudukan
-          <strong>GRATIS (tidak dipungut biaya)</strong>.
+          Pilih jenis layanan di bawah ini untuk mengecek kelengkapan persyaratan satu per satu dan mengisi data permohonan sebelum datang ke Kantor Kecamatan Sumedang Utara. Seluruh layanan <strong>GRATIS (tidak dipungut biaya)</strong>.
         </p>
         <div class="pt-1 flex flex-wrap justify-center sm:justify-start gap-2 text-xs text-slate-600">
           <span class="bg-slate-100 px-3 py-1 rounded-md">Senin–Kamis: 07.30 – 16.00 WIB</span>
@@ -81,258 +80,187 @@
     </div>
   </section>
 
-  <!-- DAFTAR PROSEDUR & PERSYARATAN -->
-  <main id="layanan" class="max-w-6xl mx-auto px-4 py-4 space-y-6">
+  <!-- KONTEN UTAMA -->
+  <main id="layanan" class="max-w-6xl w-full mx-auto px-4 py-4 space-y-6 flex-1">
 
-    <!-- 1. SURAT PENGANTAR PENERBITAN KARTU KELUARGA (KK) -->
-    <article class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-4">
-        <div>
-          <span class="text-xs font-semibold text-emerald-700 uppercase">Layanan Kartu Keluarga</span>
-          <h3 class="text-lg font-bold text-slate-900">Surat Pengantar Penerbitan Kartu Keluarga (KK)</h3>
-        </div>
-        <span class="text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1 rounded-full">
-          ± 15 Menit • GRATIS
-        </span>
+    <!-- TAMPILAN 1: MENU PILIHAN LAYANAN (KK & KTP-EL) -->
+    <section id="view-menu" class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900">
+          Pilih Layanan yang Ingin Diajukan
+        </h3>
+        <span class="text-xs text-slate-500">Klik kartu layanan untuk mulai</span>
       </div>
 
-      <div class="grid md:grid-cols-2 gap-6">
-        <div>
-          <h4 class="font-semibold text-slate-900 mb-2">Persyaratan Pelayanan</h4>
-          <p class="text-xs font-semibold text-slate-700 uppercase mt-2 mb-1">KK Baru</p>
-          <ul class="list-disc list-inside text-sm text-slate-600 space-y-1">
-            <li>Surat Pengantar dari RT/RW dan Desa/Kelurahan setempat</li>
-            <li>Fotokopi Kutipan Akta Nikah / Perkawinan</li>
-            <li>Surat Keterangan Pindah / Pindah Datang dalam Wilayah NKRI</li>
-            <li>Fotokopi Kutipan Akta Kelahiran</li>
-          </ul>
-          <p class="text-xs font-semibold text-slate-700 uppercase mt-3 mb-1">KK Perubahan</p>
-          <ul class="list-disc list-inside text-sm text-slate-600 space-y-1">
-            <li>Surat Pengantar dari RT/RW dan Desa/Kelurahan setempat</li>
-            <li>KK Asli</li>
-            <li>Surat Nikah / Surat Cerai / Surat Kematian</li>
-            <li>Fotokopi data identitas diri yang mengalami perubahan</li>
-            <li>Surat Keterangan Pindah / Pindah Datang (jika mutasi)</li>
-            <li>Fotokopi Surat Kelahiran (jika ada penambahan kelahiran)</li>
-          </ul>
-        </div>
+      <div class="grid md:grid-cols-2 gap-5">
+        <!-- KARTU LAYANAN 1: KARTU KELUARGA (KK) -->
+        <button
+          type="button"
+          onclick="bukaLayanan('kk')"
+          class="group text-left bg-white border-2 border-slate-200 hover:border-emerald-600 rounded-2xl p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between cursor-pointer"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">
+                Layanan 01
+              </span>
+              <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
+                ± 15 Menit • GRATIS
+              </span>
+            </div>
+            <h4 class="text-xl font-bold text-slate-900 group-hover:text-emerald-700 transition">
+              Pembuatan &amp; Perubahan Kartu Keluarga (KK)
+            </h4>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Surat Pengantar Penerbitan KK Baru maupun KK Perubahan data anggota keluarga/domisili.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-sm font-semibold text-emerald-700">
+            <span>Klik untuk Cek &amp; Isi Persyaratan KK</span>
+            <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+          </div>
+        </button>
 
-        <div>
-          <h4 class="font-semibold text-slate-900 mb-2">Sistem, Mekanisme &amp; Prosedur</h4>
-          <ol class="list-decimal list-inside text-sm text-slate-600 space-y-1.5">
-            <li>Pemohon datang ke Kantor Kecamatan untuk menyerahkan berkas permohonan.</li>
-            <li>Petugas memeriksa dan meneliti kesesuaian persyaratan.</li>
-            <li>Jika berkas belum benar/lengkap atau tidak sesuai, permohonan ditolak untuk dilengkapi.</li>
-            <li>Jika berkas benar dan lengkap, berkas diregistrasi dan diparaf oleh pejabat berwenang.</li>
-            <li>Rekomendasi diserahkan kepada pemohon untuk diproses lebih lanjut di MPP.</li>
-          </ol>
-        </div>
-      </div>
-    </article>
-
-    <!-- 2. SURAT PENGANTAR PENERBITAN KTP-ELEKTRONIK -->
-    <article class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-4">
-        <div>
-          <span class="text-xs font-semibold text-emerald-700 uppercase">Layanan KTP-el</span>
-          <h3 class="text-lg font-bold text-slate-900">Surat Pengantar Penerbitan KTP-Elektronik</h3>
-        </div>
-        <span class="text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1 rounded-full">
-          ± 15 Menit • GRATIS
-        </span>
-      </div>
-
-      <div class="grid md:grid-cols-2 gap-6">
-        <div>
-          <h4 class="font-semibold text-slate-900 mb-2">Persyaratan Pelayanan</h4>
-          <p class="text-xs font-semibold text-slate-700 uppercase mt-2 mb-1">Pemula</p>
-          <ul class="list-disc list-inside text-sm text-slate-600 space-y-1">
-            <li>Surat Pengantar RT/RW setempat</li>
-            <li>Fotokopi Kartu Keluarga (KK)</li>
-            <li>Formulir Permohonan KTP (F-1.07) dari Desa/Kelurahan</li>
-            <li>Fotokopi Akta Kelahiran / Fotokopi Ijazah</li>
-          </ul>
-          <p class="text-xs font-semibold text-slate-700 uppercase mt-3 mb-1">Pergantian &amp; Perubahan Data</p>
-          <ul class="list-disc list-inside text-sm text-slate-600 space-y-1">
-            <li>Fotokopi KK &amp; Formulir Permohonan KTP (F-1.07) bertanda tangan pemohon</li>
-            <li>KTP asli (jika masih berlaku) atau Fotokopi KTP (jika habis masa berlaku)</li>
-            <li>Surat Keterangan Kehilangan dari Kepolisian (jika KTP hilang)</li>
-            <li>Dokumen pendukung perubahan data (Akta Kelahiran/Ijazah, Surat Kematian, Akta Nikah/Cerai, atau surat keterangan terkait)</li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 class="font-semibold text-slate-900 mb-2">Sistem, Mekanisme &amp; Prosedur</h4>
-          <ol class="list-decimal list-inside text-sm text-slate-600 space-y-1.5">
-            <li>Pemohon datang ke Kantor Kecamatan menyerahkan berkas permohonan.</li>
-            <li>Petugas mengecek dan meneliti kesesuaian persyaratan.</li>
-            <li>Jika berkas belum benar/lengkap atau tidak sesuai, permohonan ditolak.</li>
-            <li>Jika benar dan lengkap, berkas diregistrasi dan diparaf oleh pejabat berwenang.</li>
-            <li>Rekomendasi diserahkan kepada pemohon untuk diproses di MPP.</li>
-          </ol>
-        </div>
-      </div>
-    </article>
-
-    <!-- 3. PEREKAMAN BIODATA & BIOMETRIK KTP-EL -->
-    <article class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-4">
-        <div>
-          <span class="text-xs font-semibold text-emerald-700 uppercase">Layanan KTP-el</span>
-          <h3 class="text-lg font-bold text-slate-900">Perekaman Biodata dan Biometrik KTP-Elektronik</h3>
-        </div>
-        <span class="text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1 rounded-full">
-          ± 7 Menit • GRATIS
-        </span>
-      </div>
-
-      <div class="grid md:grid-cols-2 gap-6">
-        <div>
-          <h4 class="font-semibold text-slate-900 mb-2">Persyaratan Pelayanan (Pemula)</h4>
-          <ul class="list-disc list-inside text-sm text-slate-600 space-y-1">
-            <li>Surat Pengantar RT/RW setempat</li>
-            <li>Fotokopi Kartu Keluarga (KK)</li>
-            <li>Formulir Permohonan KTP (F-1.07) dari Desa/Kelurahan</li>
-            <li>Fotokopi Akta Kelahiran / Fotokopi Ijazah</li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="font-semibold text-slate-900 mb-2">Sistem, Mekanisme &amp; Prosedur</h4>
-          <ol class="list-decimal list-inside text-sm text-slate-600 space-y-1.5">
-            <li>Pemohon datang ke Kantor Kecamatan menyerahkan berkas permohonan.</li>
-            <li>Petugas mengecek dan meneliti kesesuaian persyaratan.</li>
-            <li>Jika berkas benar dan lengkap, berkas diregistrasi.</li>
-            <li>Pemohon melakukan perekaman KTP-el dibantu operator, lalu rekomendasi diserahkan untuk proses di MPP.</li>
-          </ol>
-        </div>
-      </div>
-    </article>
-
-    <!-- 4. PENDAFTARAN PERPINDAHAN PENDUDUK -->
-    <article class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-4">
-        <div>
-          <span class="text-xs font-semibold text-emerald-700 uppercase">Layanan Kependudukan</span>
-          <h3 class="text-lg font-bold text-slate-900">Pendaftaran Perpindahan Penduduk</h3>
-        </div>
-        <span class="text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1 rounded-full">
-          ± 5 Menit • GRATIS
-        </span>
-      </div>
-
-      <div class="grid md:grid-cols-2 gap-6">
-        <div>
-          <h4 class="font-semibold text-slate-900 mb-2">Persyaratan Pelayanan</h4>
-          <ul class="list-disc list-inside text-sm text-slate-600 space-y-1">
-            <li>Surat Pengantar Pendaftaran Perpindahan Penduduk dari Desa/Kelurahan setempat</li>
-            <li>Fotokopi Kartu Keluarga (KK)</li>
-            <li>Surat Nikah / Surat Cerai / Surat Kematian</li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="font-semibold text-slate-900 mb-2">Sistem, Mekanisme &amp; Prosedur</h4>
-          <ol class="list-decimal list-inside text-sm text-slate-600 space-y-1.5">
-            <li>Pemohon datang ke Kantor Kecamatan menyerahkan berkas permohonan.</li>
-            <li>Petugas mengecek dan meneliti kesesuaian persyaratan (ditolak jika belum benar/lengkap).</li>
-            <li>Berkas yang benar dan lengkap diregistrasi, operator mengajukan SKPWNI, lalu berkas dikembalikan agar diproses di alamat baru.</li>
-          </ol>
-        </div>
-      </div>
-    </article>
-
-    <!-- 5. AKTIVASI IDENTITAS KEPENDUDUKAN DIGITAL (IKD) -->
-    <article class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-4">
-        <div>
-          <span class="text-xs font-semibold text-emerald-700 uppercase">Layanan Digital</span>
-          <h3 class="text-lg font-bold text-slate-900">Aktivasi Identitas Kependudukan Digital (IKD)</h3>
-        </div>
-        <span class="text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1 rounded-full">
-          ± 10 Menit • GRATIS
-        </span>
-      </div>
-
-      <div class="grid md:grid-cols-2 gap-6">
-        <div>
-          <h4 class="font-semibold text-slate-900 mb-2">Persyaratan Pelayanan</h4>
-          <ul class="list-disc list-inside text-sm text-slate-600 space-y-1">
-            <li>Fotokopi KTP</li>
-            <li>Email aktif</li>
-            <li>Nomor HP aktif</li>
-            <li>Smartphone versi 7.1 ke atas</li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="font-semibold text-slate-900 mb-2">Sistem, Mekanisme &amp; Prosedur</h4>
-          <ol class="list-decimal list-inside text-sm text-slate-600 space-y-1.5">
-            <li>Pemohon datang ke Kantor Kecamatan untuk mengaktifkan IKD.</li>
-            <li>Pemohon menginstal aplikasi IKD di smartphone dan menginput biodata.</li>
-            <li>Pemohon melakukan scan QR-code di aplikasi SIAK dibantu operator, lalu verifikasi email.</li>
-          </ol>
-        </div>
-      </div>
-    </article>
-
-    <!-- 6. PENGAJUAN KARTU IDENTITAS ANAK (KIA) -->
-    <article class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-4">
-        <div>
-          <span class="text-xs font-semibold text-emerald-700 uppercase">Layanan Kependudukan</span>
-          <h3 class="text-lg font-bold text-slate-900">Pengajuan Kartu Identitas Anak (KIA)</h3>
-        </div>
-        <span class="text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1 rounded-full">
-          ± 5 Menit • GRATIS
-        </span>
-      </div>
-
-      <div class="grid md:grid-cols-2 gap-6">
-        <div>
-          <h4 class="font-semibold text-slate-900 mb-2">Persyaratan Pelayanan (Pemula)</h4>
-          <ul class="list-disc list-inside text-sm text-slate-600 space-y-1">
-            <li>Surat Pengantar RT/RW setempat</li>
-            <li>Fotokopi Kartu Keluarga (KK)</li>
-            <li>Fotokopi Akta Kelahiran</li>
-            <li>Pas foto ukuran 3x4</li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="font-semibold text-slate-900 mb-2">Sistem, Mekanisme &amp; Prosedur</h4>
-          <ol class="list-decimal list-inside text-sm text-slate-600 space-y-1.5">
-            <li>Pemohon datang ke Kantor Kecamatan menyerahkan berkas permohonan.</li>
-            <li>Petugas memeriksa kesesuaian persyaratan (ditolak jika belum benar/lengkap).</li>
-            <li>Berkas lengkap diregistrasi dan rekomendasi diserahkan agar diproses di MPP.</li>
-          </ol>
-        </div>
-      </div>
-    </article>
-
-    <!-- KONTAK & PENGADUAN -->
-    <section class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
-      <h3 class="text-lg font-bold text-slate-900 mb-2">Informasi Kontak &amp; Penanganan Pengaduan</h3>
-      <p class="text-sm text-slate-600 mb-3">
-        Pengaduan ditindaklanjuti tim pengaduan melalui cek administrasi, koordinasi internal/instansi terkait, dengan waktu respons maksimal <strong>3 x 24 jam</strong>.
-      </p>
-      <div class="grid sm:grid-cols-2 gap-3 text-sm text-slate-700">
-        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
-          <strong>Alamat:</strong> Jl. Pendopo Tegal Kalong No. 1, Talun, Kec. Sumedang Utara, Kab. Sumedang 45621
-        </div>
-        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
-          <strong>Telepon &amp; Website:</strong> (0261) 201632 • sumedangutarakec.sumedangkab.go.id
-        </div>
-        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
-          <strong>Email:</strong> kecamatansumedangutara@gmail.com
-        </div>
-        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
-          <strong>Media Sosial:</strong> IG: kecamatansumedangutara • YT &amp; FB: Kecamatan Sumedang Utara Official
-        </div>
+        <!-- KARTU LAYANAN 2: KTP-ELEKTRONIK -->
+        <button
+          type="button"
+          onclick="bukaLayanan('ktp')"
+          class="group text-left bg-white border-2 border-slate-200 hover:border-emerald-600 rounded-2xl p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between cursor-pointer"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">
+                Layanan 02
+              </span>
+              <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
+                ± 7–15 Menit • GRATIS
+              </span>
+            </div>
+            <h4 class="text-xl font-bold text-slate-900 group-hover:text-emerald-700 transition">
+              Penerbitan &amp; Perekaman KTP-Elektronik (KTP-el)
+            </h4>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Surat Pengantar KTP-el Pemula, Pergantian/Perubahan Data, Hilang/Rusak, serta Perekaman Biometrik.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-sm font-semibold text-emerald-700">
+            <span>Klik untuk Cek &amp; Isi Persyaratan KTP-el</span>
+            <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+          </div>
+        </button>
       </div>
     </section>
 
-  </main>
+    <!-- TAMPILAN 2: DETAIL & FORMULIR PERSYARATAN KARTU KELUARGA (KK) -->
+    <section id="view-kk" class="hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <button
+          type="button"
+          onclick="tampilkanMenu()"
+          class="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 hover:text-emerald-700 bg-white border border-slate-300 px-4 py-2 rounded-xl shadow-2xs transition cursor-pointer"
+        >
+          &larr; Kembali ke Pilihan Layanan
+        </button>
+        <span class="text-xs font-semibold bg-emerald-100 text-emerald-800 px-3 py-1.5 rounded-full">
+          Layanan Kartu Keluarga (KK) • ± 15 Menit • GRATIS
+        </span>
+      </div>
 
-  <footer class="max-w-6xl mx-auto px-4 py-6 text-center text-xs text-slate-500">
-    Kecamatan Sumedang Utara • Standar Pelayanan Tahun 2026
-  </footer>
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-6">
+        <div class="border-b border-slate-100 pb-4">
+          <h3 class="text-xl font-bold text-slate-900">
+            Formulir &amp; Checklist Persyaratan Kartu Keluarga (KK)
+          </h3>
+          <p class="text-sm text-slate-600 mt-1">
+            Pilih kategori pengajuan KK terlebih dahulu, lalu centang berkas yang sudah Anda siapkan dan isi data pemohon.
+          </p>
+        </div>
 
-</body>
-</html>
+        <!-- PILIH KATEGORI KK -->
+        <div>
+          <label class="block text-sm font-bold text-slate-900 mb-2">1. Pilih Jenis Pengajuan KK:</label>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <label class="flex items-center gap-3 p-3.5 border-2 rounded-xl cursor-pointer transition border-emerald-600 bg-emerald-50/50" id="lbl-kk-baru">
+              <input type="radio" name="jenis_kk" value="KK Baru" checked onchange="ubahKategoriKK('baru')" class="w-4 h-4 text-emerald-700" />
+              <div>
+                <p class="text-sm font-bold text-slate-900">KK Baru</p>
+                <p class="text-xs text-slate-600">Membentuk keluarga baru / pindah datang</p>
+              </div>
+            </label>
+            <label class="flex items-center gap-3 p-3.5 border-2 rounded-xl cursor-pointer transition border-slate-200 hover:border-emerald-400" id="lbl-kk-perubahan">
+              <input type="radio" name="jenis_kk" value="KK Perubahan" onchange="ubahKategoriKK('perubahan')" class="w-4 h-4 text-emerald-700" />
+              <div>
+                <p class="text-sm font-bold text-slate-900">KK Perubahan Data</p>
+                <p class="text-xs text-slate-600">Penambahan anak, perubahan biodata, atau mutasi</p>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-6">
+          <!-- CHECKLIST PERSYARATAN KK -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="font-bold text-slate-900 text-sm sm:text-base">2. Centang Berkas Persyaratan</h4>
+              <span id="counter-kk" class="text-xs font-semibold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">0 dipilih</span>
+            </div>
+
+            <!-- DAFTAR SYARAT KK BARU -->
+            <div id="syarat-kk-baru" class="space-y-2.5 text-sm text-slate-700">
+              <label class="flex items-start gap-2.5 p-2.5 bg-white rounded-lg border border-slate-200 cursor-pointer hover:border-emerald-500">
+                <input type="checkbox" class="chk-kk mt-1 w-4 h-4 accent-emerald-700" onchange="hitungChecklist('kk')" value="Surat Pengantar dari RT/RW dan Desa/Kelurahan setempat" />
+                <span>Surat Pengantar dari RT/RW dan Desa/Kelurahan setempat</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2.5 bg-white rounded-lg border border-slate-200 cursor-pointer hover:border-emerald-500">
+                <input type="checkbox" class="chk-kk mt-1 w-4 h-4 accent-emerald-700" onchange="hitungChecklist('kk')" value="Fotokopi Kutipan Akta Nikah / Perkawinan" />
+                <span>Fotokopi Kutipan Akta Nikah / Perkawinan</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2.5 bg-white rounded-lg border border-slate-200 cursor-pointer hover:border-emerald-500">
+                <input type="checkbox" class="chk-kk mt-1 w-4 h-4 accent-emerald-700" onchange="hitungChecklist('kk')" value="Surat Keterangan Pindah / Pindah Datang dalam Wilayah NKRI (jika pindah)" />
+                <span>Surat Keterangan Pindah / Pindah Datang dalam Wilayah NKRI (jika pindah)</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2.5 bg-white rounded-lg border border-slate-200 cursor-pointer hover:border-emerald-500">
+                <input type="checkbox" class="chk-kk mt-1 w-4 h-4 accent-emerald-700" onchange="hitungChecklist('kk')" value="Fotokopi Kutipan Akta Kelahiran" />
+                <span>Fotokopi Kutipan Akta Kelahiran</span>
+              </label>
+            </div>
+
+            <!-- DAFTAR SYARAT KK PERUBAHAN -->
+            <div id="syarat-kk-perubahan" class="hidden space-y-2.5 text-sm text-slate-700">
+              <label class="flex items-start gap-2.5 p-2.5 bg-white rounded-lg border border-slate-200 cursor-pointer hover:border-emerald-500">
+                <input type="checkbox" class="chk-kk mt-1 w-4 h-4 accent-emerald-700" onchange="hitungChecklist('kk')" value="Surat Pengantar dari RT/RW dan Desa/Kelurahan setempat" />
+                <span>Surat Pengantar dari RT/RW dan Desa/Kelurahan setempat</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2.5 bg-white rounded-lg border border-slate-200 cursor-pointer hover:border-emerald-500">
+                <input type="checkbox" class="chk-kk mt-1 w-4 h-4 accent-emerald-700" onchange="hitungChecklist('kk')" value="Kartu Keluarga (KK) Asli" />
+                <span>Kartu Keluarga (KK) Asli</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2.5 bg-white rounded-lg border border-slate-200 cursor-pointer hover:border-emerald-500">
+                <input type="checkbox" class="chk-kk mt-1 w-4 h-4 accent-emerald-700" onchange="hitungChecklist('kk')" value="Surat Nikah / Surat Cerai / Surat Kematian" />
+                <span>Surat Nikah / Surat Cerai / Surat Kematian</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2.5 bg-white rounded-lg border border-slate-200 cursor-pointer hover:border-emerald-500">
+                <input type="checkbox" class="chk-kk mt-1 w-4 h-4 accent-emerald-700" onchange="hitungChecklist('kk')" value="Fotokopi data identitas diri yang mengalami perubahan" />
+                <span>Fotokopi data identitas diri yang mengalami perubahan</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2.5 bg-white rounded-lg border border-slate-200 cursor-pointer hover:border-emerald-500">
+                <input type="checkbox" class="chk-kk mt-1 w-4 h-4 accent-emerald-700" onchange="hitungChecklist('kk')" value="Surat Keterangan Pindah / Pindah Datang (jika mutasi)" />
+                <span>Surat Keterangan Pindah / Pindah Datang (jika mutasi)</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2.5 bg-white rounded-lg border border-slate-200 cursor-pointer hover:border-emerald-500">
+                <input type="checkbox" class="chk-kk mt-1 w-4 h-4 accent-emerald-700" onchange="hitungChecklist('kk')" value="Fotokopi Surat Kelahiran (jika ada penambahan kelahiran)" />
+                <span>Fotokopi Surat Kelahiran (jika ada penambahan kelahiran)</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- FORM ISIAN DATA PEMOHON KK -->
+          <form onsubmit="prosesPengajuan(event, 'kk')" class="space-y-3.5">
+            <h4 class="font-bold text-slate-900 text-sm sm:text-base">3. Isi Data Pemohon</h4>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Lengkap Pemohon *</label>
+              <input type="text" id="kk-nama" required placeholder="Contoh: Ahmad Hidayat" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-emerald-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">NIK Pemohon (16 Digit) *</label>
+              <input type="text" id="kk-nik" required maxlength="1
