@@ -263,4 +263,379 @@
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">NIK Pemohon (16 Digit) *</label>
-              <input type="text" id="kk-nik" required maxlength="1
+              <input type="text" id="kk-nik" required maxlength="16" pattern="[0-9]{16}" placeholder="Contoh: 321118xxxxxxxxxx" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-emerald-600" />
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Desa / Kelurahan *</label>
+                <select id="kk-desa" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:border-emerald-600">
+                  <option value="">-- Pilih Desa/Kelurahan --</option>
+                  <option>Kelurahan Kotakaler</option>
+                  <option>Kelurahan Situ</option>
+                  <option>Kelurahan Talun</option>
+                  <option>Desa Girimukti</option>
+                  <option>Desa Jatihurip</option>
+                  <option>Desa Jatimulya</option>
+                  <option>Desa Kebonjati</option>
+                  <option>Desa Margamukti</option>
+                  <option>Desa Mekarjaya</option>
+                  <option>Desa Mulyasari</option>
+                  <option>Desa Padasuka</option>
+                  <option>Desa Rancamulya</option>
+                  <option>Desa Sirnamulya</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Nomor HP / WhatsApp *</label>
+                <input type="tel" id="kk-hp" required placeholder="Contoh: 0812xxxxxxxx" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-emerald-600" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Keterangan Pengajuan (Opsional)</label>
+              <textarea id="kk-ket" rows="2" placeholder="Contoh: Penambahan anggota keluarga baru lahir / pindah alamat" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-emerald-600"></textarea>
+            </div>
+            <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm py-2.5 px-4 rounded-xl transition cursor-pointer">
+              Simpan &amp; Tampilkan Ringkasan Berkas KK
+            </button>
+          </form>
+        </div>
+
+        <!-- HASIL RINGKASAN KK -->
+        <div id="hasil-kk" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-4 sm:p-5 space-y-3"></div>
+
+        <!-- ALUR PROSEDUR KK -->
+        <div class="border-t border-slate-100 pt-4">
+          <h4 class="font-bold text-slate-900 text-sm mb-2">Sistem, Mekanisme &amp; Prosedur di Kecamatan:</h4>
+          <ol class="list-decimal list-inside text-sm text-slate-600 space-y-1">
+            <li>Pemohon datang ke Kantor Kecamatan membawa berkas persyaratan yang telah dicentang di atas.</li>
+            <li>Petugas memeriksa dan meneliti kesesuaian persyaratan (ditolak jika berkas belum lengkap).</li>
+            <li>Berkas yang benar dan lengkap diregistrasi dan diparaf oleh pejabat berwenang.</li>
+            <li>Rekomendasi diserahkan kepada pemohon untuk diproses lebih lanjut di MPP.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAMPILAN 3: DETAIL & FORMULIR PERSYARATAN KTP-EL -->
+    <section id="view-ktp" class="hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <button
+          type="button"
+          onclick="tampilkanMenu()"
+          class="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 hover:text-emerald-700 bg-white border border-slate-300 px-4 py-2 rounded-xl shadow-2xs transition cursor-pointer"
+        >
+          &larr; Kembali ke Pilihan Layanan
+        </button>
+        <span class="text-xs font-semibold bg-emerald-100 text-emerald-800 px-3 py-1.5 rounded-full">
+          Layanan KTP-Elektronik • ± 7–15 Menit • GRATIS
+        </span>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-6">
+        <div class="border-b border-slate-100 pb-4">
+          <h3 class="text-xl font-bold text-slate-900">
+            Formulir &amp; Checklist Persyaratan KTP-Elektronik (KTP-el)
+          </h3>
+          <p class="text-sm text-slate-600 mt-1">
+            Pilih jenis keperluan KTP-el Anda, centang kelengkapan berkas, lalu isi data pemohon di bawah ini.
+          </p>
+        </div>
+
+        <!-- PILIH KATEGORI KTP -->
+        <div>
+          <label class="block text-sm font-bold text-slate-900 mb-2">1. Pilih Jenis Layanan KTP-el:</label>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <label class="flex items-center gap-3 p-3.5 border-2 rounded-xl cursor-pointer transition border-emerald-600 bg-emerald-50/50" id="lbl-ktp-pemula">
+              <input type="radio" name="jenis_ktp" value="KTP-el Pemula & Perekaman Biometrik" checked onchange="ubahKategoriKTP('pemula')" class="w-4 h-4 text-emerald-700" />
+              <div>
+                <p class="text-sm font-bold text-slate-900">KTP-el Pemula &amp; Perekaman</p>
+                <p class="text-xs text-slate-600">Baru berusia 17 tahun / belum pernah rekam KTP-el</p>
+              </div>
+            </label>
+            <label class="flex items-center gap-3 p-3.5 border-2 rounded-xl cursor-pointer transition border-slate-200 hover:border-emerald-400" id="lbl-ktp-ubah">
+              <input type="radio" name="jenis_ktp" value="Pergantian, Hilang, atau Perubahan Data KTP-el" onchange="ubahKategoriKTP('ubah')" class="w-4 h-4 text-emerald-700" />
+              <div>
+                <p class="text-sm font-bold text-slate-900">Pergantian / Hilang / Ubah Data</p>
+                <p class="text-xs text-slate-600">KTP rusak, hilang, atau perubahan elemen data</p>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-6">
+          <!-- CHECKLIST PERSYARATAN KTP -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="font-bold text-slate-900 text-sm sm:text-base">2. Centang Berkas Persyaratan</h4>
+              <span id="counter-ktp" class="text-xs font-semibold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">0 dipilih</span>
+            </div>
+
+            <!-- DAFTAR SYARAT KTP PEMULA -->
+            <div id="syarat-ktp-pemula" class="space-y-2.5 text-sm text-slate-700">
+              <label class="flex items-start gap-2.5 p-2.5 bg-white rounded-lg border border-slate-200 cursor-pointer hover:border-emerald-500">
+                <input type="checkbox" class="chk-ktp mt-1 w-4 h-4 accent-emerald-700" onchange="hitungChecklist('ktp')" value="Surat Pengantar RT/RW setempat" />
+                <span>Surat Pengantar RT/RW setempat</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2.5 bg-white rounded-lg border border-slate-200 cursor-pointer hover:border-emerald-500">
+                <input type="checkbox" class="chk-ktp mt-1 w-4 h-4 accent-emerald-700" onchange="hitungChecklist('ktp')" value="Fotokopi Kartu Keluarga (KK)" />
+                <span>Fotokopi Kartu Keluarga (KK)</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2.5 bg-white rounded-lg border border-slate-200 cursor-pointer hover:border-emerald-500">
+                <input type="checkbox" class="chk-ktp mt-1 w-4 h-4 accent-emerald-700" onchange="hitungChecklist('ktp')" value="Formulir Permohonan KTP (F-1.07) dari Desa/Kelurahan" />
+                <span>Formulir Permohonan KTP (F-1.07) dari Desa/Kelurahan</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2.5 bg-white rounded-lg border border-slate-200 cursor-pointer hover:border-emerald-500">
+                <input type="checkbox" class="chk-ktp mt-1 w-4 h-4 accent-emerald-700" onchange="hitungChecklist('ktp')" value="Fotokopi Akta Kelahiran / Fotokopi Ijazah" />
+                <span>Fotokopi Akta Kelahiran / Fotokopi Ijazah</span>
+              </label>
+            </div>
+
+            <!-- DAFTAR SYARAT KTP PERGANTIAN / PERUBAHAN -->
+            <div id="syarat-ktp-ubah" class="hidden space-y-2.5 text-sm text-slate-700">
+              <label class="flex items-start gap-2.5 p-2.5 bg-white rounded-lg border border-slate-200 cursor-pointer hover:border-emerald-500">
+                <input type="checkbox" class="chk-ktp mt-1 w-4 h-4 accent-emerald-700" onchange="hitungChecklist('ktp')" value="Fotokopi KK & Formulir Permohonan KTP (F-1.07) bertanda tangan pemohon" />
+                <span>Fotokopi KK &amp; Formulir Permohonan KTP (F-1.07) bertanda tangan pemohon</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2.5 bg-white rounded-lg border border-slate-200 cursor-pointer hover:border-emerald-500">
+                <input type="checkbox" class="chk-ktp mt-1 w-4 h-4 accent-emerald-700" onchange="hitungChecklist('ktp')" value="KTP asli (jika masih berlaku) atau Fotokopi KTP (jika habis masa berlaku)" />
+                <span>KTP asli (jika masih berlaku) atau Fotokopi KTP (jika habis masa berlaku)</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2.5 bg-white rounded-lg border border-slate-200 cursor-pointer hover:border-emerald-500">
+                <input type="checkbox" class="chk-ktp mt-1 w-4 h-4 accent-emerald-700" onchange="hitungChecklist('ktp')" value="Surat Keterangan Kehilangan dari Kepolisian (jika KTP hilang)" />
+                <span>Surat Keterangan Kehilangan dari Kepolisian (jika KTP hilang)</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2.5 bg-white rounded-lg border border-slate-200 cursor-pointer hover:border-emerald-500">
+                <input type="checkbox" class="chk-ktp mt-1 w-4 h-4 accent-emerald-700" onchange="hitungChecklist('ktp')" value="Dokumen pendukung perubahan data (Akta Kelahiran/Ijazah, Surat Kematian, Akta Nikah/Cerai)" />
+                <span>Dokumen pendukung perubahan data (Akta Kelahiran/Ijazah, Surat Kematian, Akta Nikah/Cerai)</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- FORM ISIAN DATA PEMOHON KTP -->
+          <form onsubmit="prosesPengajuan(event, 'ktp')" class="space-y-3.5">
+            <h4 class="font-bold text-slate-900 text-sm sm:text-base">3. Isi Data Pemohon</h4>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Lengkap Pemohon *</label>
+              <input type="text" id="ktp-nama" required placeholder="Contoh: Siti Nurjanah" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-emerald-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">NIK Pemohon (16 Digit) *</label>
+              <input type="text" id="ktp-nik" required maxlength="16" pattern="[0-9]{16}" placeholder="Contoh: 321118xxxxxxxxxx" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-emerald-600" />
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Desa / Kelurahan *</label>
+                <select id="ktp-desa" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:border-emerald-600">
+                  <option value="">-- Pilih Desa/Kelurahan --</option>
+                  <option>Kelurahan Kotakaler</option>
+                  <option>Kelurahan Situ</option>
+                  <option>Kelurahan Talun</option>
+                  <option>Desa Girimukti</option>
+                  <option>Desa Jatihurip</option>
+                  <option>Desa Jatimulya</option>
+                  <option>Desa Kebonjati</option>
+                  <option>Desa Margamukti</option>
+                  <option>Desa Mekarjaya</option>
+                  <option>Desa Mulyasari</option>
+                  <option>Desa Padasuka</option>
+                  <option>Desa Rancamulya</option>
+                  <option>Desa Sirnamulya</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Nomor HP / WhatsApp *</label>
+                <input type="tel" id="ktp-hp" required placeholder="Contoh: 0812xxxxxxxx" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-emerald-600" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Keterangan Pengajuan (Opsional)</label>
+              <textarea id="ktp-ket" rows="2" placeholder="Contoh: Perekaman KTP-el pemula / ganti status perkawinan" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-emerald-600"></textarea>
+            </div>
+            <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm py-2.5 px-4 rounded-xl transition cursor-pointer">
+              Simpan &amp; Tampilkan Ringkasan Berkas KTP-el
+            </button>
+          </form>
+        </div>
+
+        <!-- HASIL RINGKASAN KTP -->
+        <div id="hasil-ktp" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-4 sm:p-5 space-y-3"></div>
+
+        <!-- ALUR PROSEDUR KTP -->
+        <div class="border-t border-slate-100 pt-4">
+          <h4 class="font-bold text-slate-900 text-sm mb-2">Sistem, Mekanisme &amp; Prosedur di Kecamatan:</h4>
+          <ol class="list-decimal list-inside text-sm text-slate-600 space-y-1">
+            <li>Pemohon datang ke Kantor Kecamatan membawa berkas persyaratan yang telah dicentang di atas.</li>
+            <li>Petugas mengecek dan meneliti kesesuaian persyaratan (ditolak jika berkas belum lengkap).</li>
+            <li>Berkas yang benar dan lengkap diregistrasi; bagi pemula dilakukan perekaman biodata &amp; biometrik dibantu operator.</li>
+            <li>Rekomendasi diserahkan kepada pemohon untuk proses pencetakan di MPP.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAK & PENGADUAN -->
+    <section class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+      <h3 class="text-lg font-bold text-slate-900 mb-2">Informasi Kontak &amp; Penanganan Pengaduan</h3>
+      <p class="text-sm text-slate-600 mb-3">
+        Pengaduan ditindaklanjuti tim pengaduan melalui cek administrasi, koordinasi internal/instansi terkait, dengan waktu respons maksimal <strong>3 x 24 jam</strong>.
+      </p>
+      <div class="grid sm:grid-cols-2 gap-3 text-sm text-slate-700">
+        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+          <strong>Alamat:</strong> Jl. Pendopo Tegal Kalong No. 1, Talun, Kec. Sumedang Utara, Kab. Sumedang 45621
+        </div>
+        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+          <strong>Telepon &amp; Website:</strong> (0261) 201632 • sumedangutarakec.sumedangkab.go.id
+        </div>
+        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+          <strong>Email:</strong> kecamatansumedangutara@gmail.com
+        </div>
+        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+          <strong>Media Sosial:</strong> IG: kecamatansumedangutara • YT &amp; FB: Kecamatan Sumedang Utara Official
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-6xl w-full mx-auto px-4 py-6 text-center text-xs text-slate-500">
+    Kecamatan Sumedang Utara • Standar Pelayanan Tahun 2026
+  </footer>
+
+  <!-- SCRIPT INTERAKTIF NAVIGASI & CHECKLIST PENGISIAN -->
+  <script>
+    function tampilkanMenu() {
+      document.getElementById('view-menu').classList.remove('hidden');
+      document.getElementById('view-kk').classList.add('hidden');
+      document.getElementById('view-ktp').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function bukaLayanan(jenis) {
+      document.getElementById('view-menu').classList.add('hidden');
+      document.getElementById('view-kk').classList.add('hidden');
+      document.getElementById('view-ktp').classList.add('hidden');
+
+      const target = document.getElementById('view-' + jenis);
+      if (target) {
+        target.classList.remove('hidden');
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function ubahKategoriKK(kategori) {
+      const boxBaru = document.getElementById('syarat-kk-baru');
+      const boxUbah = document.getElementById('syarat-kk-perubahan');
+      const lblBaru = document.getElementById('lbl-kk-baru');
+      const lblUbah = document.getElementById('lbl-kk-perubahan');
+
+      document.querySelectorAll('.chk-kk').forEach(cb => cb.checked = false);
+      hitungChecklist('kk');
+
+      if (kategori === 'baru') {
+        boxBaru.classList.remove('hidden');
+        boxUbah.classList.add('hidden');
+        lblBaru.className = 'flex items-center gap-3 p-3.5 border-2 rounded-xl cursor-pointer transition border-emerald-600 bg-emerald-50/50';
+        lblUbah.className = 'flex items-center gap-3 p-3.5 border-2 rounded-xl cursor-pointer transition border-slate-200 hover:border-emerald-400';
+      } else {
+        boxBaru.classList.add('hidden');
+        boxUbah.classList.remove('hidden');
+        lblUbah.className = 'flex items-center gap-3 p-3.5 border-2 rounded-xl cursor-pointer transition border-emerald-600 bg-emerald-50/50';
+        lblBaru.className = 'flex items-center gap-3 p-3.5 border-2 rounded-xl cursor-pointer transition border-slate-200 hover:border-emerald-400';
+      }
+    }
+
+    function ubahKategoriKTP(kategori) {
+      const boxPemula = document.getElementById('syarat-ktp-pemula');
+      const boxUbah = document.getElementById('syarat-ktp-ubah');
+      const lblPemula = document.getElementById('lbl-ktp-pemula');
+      const lblUbah = document.getElementById('lbl-ktp-ubah');
+
+      document.querySelectorAll('.chk-ktp').forEach(cb => cb.checked = false);
+      hitungChecklist('ktp');
+
+      if (kategori === 'pemula') {
+        boxPemula.classList.remove('hidden');
+        boxUbah.classList.add('hidden');
+        lblPemula.className = 'flex items-center gap-3 p-3.5 border-2 rounded-xl cursor-pointer transition border-emerald-600 bg-emerald-50/50';
+        lblUbah.className = 'flex items-center gap-3 p-3.5 border-2 rounded-xl cursor-pointer transition border-slate-200 hover:border-emerald-400';
+      } else {
+        boxPemula.classList.add('hidden');
+        boxUbah.classList.remove('hidden');
+        lblUbah.className = 'flex items-center gap-3 p-3.5 border-2 rounded-xl cursor-pointer transition border-emerald-600 bg-emerald-50/50';
+        lblPemula.className = 'flex items-center gap-3 p-3.5 border-2 rounded-xl cursor-pointer transition border-slate-200 hover:border-emerald-400';
+      }
+    }
+
+    function hitungChecklist(prefix) {
+      const checked = document.querySelectorAll('.chk-' + prefix + ':checked').length;
+      document.getElementById('counter-' + prefix).textContent = checked + ' dipilih';
+    }
+
+    function prosesPengajuan(e, prefix) {
+      e.preventDefault();
+      const checkedBoxes = Array.from(document.querySelectorAll('.chk-' + prefix + ':checked'));
+      if (checkedBoxes.length === 0) {
+        alert('Silakan centang minimal satu berkas persyaratan yang sudah disiapkan terlebih dahulu.');
+        return;
+      }
+
+      const jenisEl = document.querySelector('input[name="jenis_' + prefix + '"]:checked');
+      const jenisLayanan = jenisEl ? jenisEl.value : prefix.toUpperCase();
+      const nama = document.getElementById(prefix + '-nama').value.trim();
+      const nik = document.getElementById(prefix + '-nik').value.trim();
+      const desa = document.getElementById(prefix + '-desa').value;
+      const hp = document.getElementById(prefix + '-hp').value.trim();
+      const ket = document.getElementById(prefix + '-ket').value.trim() || '-';
+
+      const daftarBerkasHTML = checkedBoxes
+        .map(cb => `<li class="text-slate-700">&#10003; ${cb.value}</li>`)
+        .join('');
+
+      const teksSalin = [
+        `PENGAJUAN LAYANAN ${prefix.toUpperCase()} - KEC. SUMEDANG UTARA`,
+        `Jenis Layanan : ${jenisLayanan}`,
+        `Nama Pemohon  : ${nama}`,
+        `NIK           : ${nik}`,
+        `Desa/Kelurahan: ${desa}`,
+        `No. HP/WA     : ${hp}`,
+        `Keterangan    : ${ket}`,
+        `Berkas Siap   :`,
+        ...checkedBoxes.map(cb => `- ${cb.value}`)
+      ].join('\n');
+
+      const hasilBox = document.getElementById('hasil-' + prefix);
+      hasilBox.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h5 class="font-bold text-emerald-900 text-base">Ringkasan Data &amp; Berkas Siap Diajukan</h5>
+          <button type="button" onclick="salinRingkasan('${prefix}')" class="text-xs font-semibold bg-emerald-700 hover:bg-emerald-800 text-white px-3 py-1.5 rounded-lg cursor-pointer">
+            Salin Ringkasan
+          </button>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-2 text-sm text-slate-800 bg-white p-3.5 rounded-lg border border-emerald-200">
+          <p><strong>Jenis:</strong> ${jenisLayanan}</p>
+          <p><strong>Nama:</strong> ${nama}</p>
+          <p><strong>NIK:</strong> ${nik}</p>
+          <p><strong>Desa/Kel:</strong> ${desa}</p>
+          <p><strong>No. HP/WA:</strong> ${hp}</p>
+          <p><strong>Keterangan:</strong> ${ket}</p>
+        </div>
+        <div class="bg-white p-3.5 rounded-lg border border-emerald-200 text-sm">
+          <p class="font-semibold text-slate-900 mb-1">Berkas Persyaratan yang Sudah Dicentang (${checkedBoxes.length} berkas):</p>
+          <ul class="space-y-1">${daftarBerkasHTML}</ul>
+        </div>
+        <textarea id="teks-salin-${prefix}" class="hidden">${teksSalin}</textarea>
+      `;
+      hasilBox.classList.remove('hidden');
+      hasilBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function salinRingkasan(prefix) {
+      const teks = document.getElementById('teks-salin-' + prefix).value;
+      navigator.clipboard.writeText(teks).then(() => {
+        alert('Ringkasan data & persyaratan berhasil disalin!');
+      });
+    }
+  </script>
+
+</body>
+</html>
